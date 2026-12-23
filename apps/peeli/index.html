@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Peeli — Sticker Maker for iOS</title>
+  <meta name="description" content="Turn any photo into a custom sticker in seconds. Auto-cutout subjects, customize borders, effects, and captions, and export to WhatsApp, iMessage, and more." />
+  <link rel="icon" type="image/jpeg" href="assets/icon.jpg" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f5f5f7;
+      --border: rgba(0, 0, 0, 0.08);
+      --text: #1d1d1f;
+      --muted: #6e6e73;
+      --accent: #0071e3;
+      --shadow: 0 18px 42px rgba(0, 0, 0, 0.09);
+      --icon-shadow: 0 12px 28px rgba(0, 0, 0, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 16px;
+      letter-spacing: -0.01em;
+    }
+
+    .brand:hover {
+      text-decoration: none;
+    }
+
+    .brand img {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      object-fit: cover;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      font-size: 14px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 72px 0 48px;
+    }
+
+    .app-icon {
+      width: 104px;
+      height: 104px;
+      border-radius: 24px;
+      box-shadow: var(--icon-shadow);
+      object-fit: cover;
+      margin-bottom: 24px;
+      border: 1px solid var(--border);
+    }
+
+    .hero h1 {
+      font-size: clamp(36px, 6vw, 54px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      margin-bottom: 14px;
+    }
+
+    .hero .subtitle {
+      font-size: clamp(18px, 2.5vw, 22px);
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto 24px;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+    }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .pill {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    /* Screenshots */
+    .screenshots {
+      padding: 20px 0 72px;
+    }
+
+    .screenshot-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .shot-card {
+      text-align: center;
+    }
+
+    .shot-frame {
+      border-radius: 30px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      background: var(--surface);
+      aspect-ratio: 9 / 19.5;
+    }
+
+    .shot-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .shot-caption {
+      margin-top: 14px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    /* Sections */
+    section {
+      padding: 64px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-title {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .section-lead {
+      font-size: 16px;
+      color: var(--muted);
+      margin-bottom: 36px;
+      max-width: 620px;
+    }
+
+    /* Features */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+    }
+
+    .feature-card h3 {
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin-bottom: 8px;
+    }
+
+    .feature-card p {
+      font-size: 14.5px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* Privacy */
+    .privacy-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px;
+      max-width: 760px;
+    }
+
+    .privacy-box h3 {
+      font-size: 17px;
+      font-weight: 600;
+      margin: 22px 0 6px;
+    }
+
+    .privacy-box h3:first-of-type {
+      margin-top: 0;
+    }
+
+    .privacy-box p {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .privacy-meta {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0 48px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    @media (max-width: 780px) {
+      .hero {
+        padding: 48px 0 32px;
+      }
+
+      .screenshot-grid {
+        grid-template-columns: 1fr;
+        max-width: 300px;
+        margin: 0 auto;
+        gap: 32px;
+      }
+
+      .feature-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .privacy-box {
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">
+        <img src="assets/icon.jpg" alt="Peeli icon" />
+        <span>Peeli</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#privacy">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="hero">
+      <img class="app-icon" src="assets/icon.jpg" alt="Peeli App Icon" />
+      <h1>Peeli</h1>
+      <p class="subtitle">
+        Turn any photo into a custom sticker in seconds. Auto-cutout subjects, style with borders and captions, and send straight to WhatsApp, iMessage, and more.
+      </p>
+      <div class="pills">
+        <span class="pill">100% On-Device</span>
+        <span class="pill">No Account Required</span>
+        <span class="pill">WhatsApp &amp; iMessage</span>
+      </div>
+    </div>
+
+    <div class="screenshots">
+      <div class="screenshot-grid">
+        <figure class="shot-card">
+          <div class="shot-frame">
+            <img src="assets/screenshot-library.jpg" alt="Peeli sticker packs library" />
+          </div>
+          <figcaption class="shot-caption">Organize your sticker packs</figcaption>
+        </figure>
+        <figure class="shot-card">
+          <div class="shot-frame">
+            <img src="assets/screenshot-editor.jpg" alt="Peeli auto cutout and border editor" />
+          </div>
+          <figcaption class="shot-caption">Auto cutout, brush, borders &amp; text</figcaption>
+        </figure>
+        <figure class="shot-card">
+          <div class="shot-frame">
+            <img src="assets/screenshot-pack.jpg" alt="Peeli pack export to WhatsApp and iMessage" />
+          </div>
+          <figcaption class="shot-caption">Export to WhatsApp, iMessage &amp; more</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <section id="features">
+      <h2 class="section-title">Simple, fast, and native to iOS</h2>
+      <p class="section-lead">
+        Built with Apple's on-device tools so making stickers feels effortless and stays private.
+      </p>
+
+      <div class="feature-grid">
+        <div class="feature-card">
+          <h3>Auto Cutout</h3>
+          <p>Subjects are lifted automatically right on your device. Keep the full cutout or crop into Square, Rounded, or Circle shapes.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Brush &amp; Lasso</h3>
+          <p>Refine any cutout with Erase, Restore, or a freehand Lasso tool—with smooth two-finger zoom, rotate, and pan.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Borders, Effects &amp; Text</h3>
+          <p>Add crisp die-cut borders, drop shadows, Glossy, Holo, Noir, or Vintage effects, and custom captions you can pinch and rotate.</p>
+        </div>
+        <div class="feature-card">
+          <h3>WhatsApp Export</h3>
+          <p>Export complete packs (3–30 stickers) directly to WhatsApp with custom emoji tags for quick sticker suggestions.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Built-In iMessage App</h3>
+          <p>Send and peel-and-stick your packs directly inside Messages, or create stickers from Photos and Safari via the Share Sheet.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Optional iCloud Sync</h3>
+          <p>Keep your packs synced across your Apple devices through your own iCloud Drive—toggle it on or off anytime in Settings.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="privacy">
+      <h2 class="section-title">Privacy Policy</h2>
+      <p class="section-lead">
+        Peeli is designed to keep your photos and stickers completely private.
+      </p>
+
+      <div class="privacy-box">
+        <h3>No Data Collected</h3>
+        <p>
+          Peeli does not collect, store, track, or sell any personal information, analytics, crash logs, or usage data. There are no accounts, ads, or third-party tracking SDKs.
+        </p>
+
+        <h3>On-Device Processing</h3>
+        <p>
+          All photo cutouts, image editing, and sticker exports are performed 100% locally on your device. Your photos are never uploaded to external servers.
+        </p>
+
+        <h3>Photos &amp; Camera Access</h3>
+        <p>
+          Peeli only accesses your camera or Photos library when you explicitly choose to take a photo, select an image, or save a sticker to your library.
+        </p>
+
+        <h3>Optional iCloud Sync</h3>
+        <p>
+          If you enable iCloud Sync in Settings, your sticker packs are stored privately in your personal Apple iCloud Drive container so they stay in sync across your devices. This data is governed by Apple's iCloud privacy policies and is never accessible to the developer.
+        </p>
+
+        <h3>Third-Party Sharing</h3>
+        <p>
+          When you choose to export or share stickers to WhatsApp, iMessage, or other apps via the iOS Share Sheet or clipboard, those stickers are handled by the receiving app under its own privacy policy.
+        </p>
+
+        <div class="privacy-meta">
+          Effective Date: December 2026
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>&copy; 2026 Deepkanwal. All rights reserved.</span>
+      <span><a href="#privacy">Privacy Policy</a> &middot; <a href="/">Home</a></span>
+    </div>
+  </footer>
+</body>
+</html>
