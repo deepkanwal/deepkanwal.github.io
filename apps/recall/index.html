@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Recall — Spaced Repetition for Mac, iPad &amp; iPhone</title>
-  <meta name="description" content="A clean, native spaced-repetition app for Mac, iPad, and iPhone powered by FSRS scheduling, fast bulk import, and private iCloud sync." />
+  <meta name="description" content="A spaced-repetition flashcard app for Mac, iPad, and iPhone with smart review scheduling, easy deck import, and private iCloud sync." />
   <link rel="icon" type="image/png" href="assets/icon.png" />
   <style>
     :root {
@@ -525,11 +525,11 @@
       <img class="app-icon" src="assets/icon.png" alt="Recall App Icon" />
       <h1>Recall</h1>
       <p class="subtitle">
-        A calm, native spaced-repetition app for Mac, iPad, and iPhone. Built around FSRS scheduling, fast bulk import, and effortless daily review.
+        A flashcard app for Mac, iPad, and iPhone that schedules reviews right before you forget, with easy importing and private iCloud sync.
       </p>
       <div class="pills">
         <span class="pill">Mac, iPad &amp; iPhone</span>
-        <span class="pill">FSRS Scheduling</span>
+        <span class="pill">Spaced Repetition</span>
         <span class="pill">Private iCloud Sync</span>
       </div>
     </div>
@@ -546,32 +546,32 @@
       <div class="carousel">
         <div class="carousel-stage" id="carousel-stage" data-platform="mac">
           <button class="carousel-nav prev" id="btn-prev" aria-label="Previous screenshot">&#8249;</button>
-          <img id="carousel-img" src="assets/mac-today.png" alt="Recall on Mac — Today dashboard" />
+          <img id="carousel-img" src="assets/mac-today.png" alt="Recall on Mac — Today view" />
           <button class="carousel-nav next" id="btn-next" aria-label="Next screenshot">&#8250;</button>
         </div>
-        <p class="carousel-caption" id="carousel-caption">Today dashboard &amp; deck overview</p>
+        <p class="carousel-caption" id="carousel-caption">Today view and deck overview</p>
         <div class="thumb-strip" id="thumb-strip" role="list" aria-label="Screenshot thumbnails"></div>
       </div>
     </div>
 
     <section id="features">
-      <h2 class="section-title">Designed for long-term memory</h2>
+      <h2 class="section-title">Built for daily review</h2>
       <p class="section-lead">
-        Everything you need for daily spaced repetition—without cluttered menus or dated interfaces.
+        Simple flashcards designed to help you remember what you study over the long term.
       </p>
 
       <div class="feature-grid">
         <div class="feature-card">
-          <h3>Adaptive FSRS Scheduling</h3>
-          <p>Schedules each card right before you're likely to forget, with adjustable target retention, review forecasts, activity heatmaps, and automatic leech detection.</p>
+          <h3>Smart Review Scheduling</h3>
+          <p>Shows each card right before you're likely to forget it, with adjustable review pacing, upcoming forecasts, study history, and flags for cards you keep missing.</p>
         </div>
         <div class="feature-card">
-          <h3>Fast Bulk Import &amp; Export</h3>
-          <p>Drag and drop JSON, CSV, Markdown, or Anki (.apkg) decks directly on Mac, with Markdown, Cloze deletions, and LaTeX math support—plus lossless export anytime.</p>
+          <h3>Easy Import &amp; Export</h3>
+          <p>Bring in existing decks from Anki, CSV, Markdown, or JSON on Mac, with support for fill-in-the-blank cards and math equations. Export your decks anytime.</p>
         </div>
         <div class="feature-card">
-          <h3>Native Across Apple Devices</h3>
-          <p>Keyboard shortcuts on Mac, swipe-to-rate gestures on iPhone and iPad, customizable Light and Dark themes, and seamless sync through your private iCloud.</p>
+          <h3>Mac, iPad &amp; iPhone</h3>
+          <p>Keyboard shortcuts on Mac, swipe gestures on iPhone and iPad, Light and Dark themes, and automatic sync through your personal iCloud.</p>
         </div>
       </div>
     </section>
@@ -579,23 +579,23 @@
     <section id="privacy">
       <h2 class="section-title">Privacy Policy</h2>
       <p class="section-lead">
-        Recall keeps your notes and study history private—with no accounts, ads, or tracking.
+        Recall keeps your cards and study history private, with no accounts, ads, or tracking.
       </p>
 
       <div class="privacy-box">
         <h3>No Data Collected</h3>
         <p>
-          Recall does not collect, sell, or share any personal information, analytics, crash logs, or usage telemetry. There are no user accounts, advertisements, or third-party tracking SDKs.
+          Recall does not collect, sell, or share your personal information or usage data. There are no accounts, ads, or trackers.
         </p>
 
         <h3>On-Device &amp; Private iCloud Sync</h3>
         <p>
-          Your decks, flashcards, review history, and study preferences are stored locally on your device and optionally synced across your Mac, iPad, and iPhone using your private Apple iCloud account. We never have access to your data, and you can disable iCloud Sync at any time in Settings.
+          Your decks, flashcards, review history, and settings are stored on your device and optionally synced across your Mac, iPad, and iPhone using your personal iCloud account. The developer cannot see or access your data, and you can turn off iCloud Sync anytime in Settings.
         </p>
 
         <h3>Local Reminders</h3>
         <p>
-          Optional daily study reminders are scheduled locally on your device using Apple's notification system and never leave your device.
+          Optional daily study reminders are scheduled directly on your device and never leave your device.
         </p>
 
         <div class="privacy-meta">
@@ -619,25 +619,25 @@
   <script>
     const galleries = {
       mac: [
-        { src: 'assets/mac-today.png', caption: 'Today dashboard & deck overview', alt: 'Recall on Mac — Today dashboard' },
-        { src: 'assets/mac-deck.png', caption: 'Deck browser with search & filters', alt: 'Recall on Mac — System Design deck browser' },
-        { src: 'assets/mac-study.png', caption: 'Keyboard-first study & FSRS ratings', alt: 'Recall on Mac — Study session' },
-        { src: 'assets/mac-insights.png', caption: 'Heatmap, forecast & retention insights', alt: 'Recall on Mac — Insights' },
-        { src: 'assets/mac-themes.png', caption: 'Light & Dark multi-surface themes', alt: 'Recall on Mac — Dark mode themes' }
+        { src: 'assets/mac-today.png', caption: 'Today view and deck overview', alt: 'Recall on Mac — Today view' },
+        { src: 'assets/mac-deck.png', caption: 'Browse and search cards', alt: 'Recall on Mac — Deck browser' },
+        { src: 'assets/mac-study.png', caption: 'Keyboard-friendly study session', alt: 'Recall on Mac — Study session' },
+        { src: 'assets/mac-insights.png', caption: 'Study history and review forecast', alt: 'Recall on Mac — Insights' },
+        { src: 'assets/mac-themes.png', caption: 'Light and Dark themes', alt: 'Recall on Mac — Dark themes' }
       ],
       ipad: [
-        { src: 'assets/ipad-today.jpg', caption: 'Today dashboard', alt: 'Recall on iPad — Today dashboard' },
-        { src: 'assets/ipad-deck.jpg', caption: 'Deck browser & nested subdecks', alt: 'Recall on iPad — System Design deck browser' },
-        { src: 'assets/ipad-study.jpg', caption: 'Distraction-free review', alt: 'Recall on iPad — Study session' },
-        { src: 'assets/ipad-insights.jpg', caption: 'Insights & leech detection', alt: 'Recall on iPad — Insights' },
-        { src: 'assets/ipad-themes.jpg', caption: 'Themes & FSRS settings', alt: 'Recall on iPad — Dark mode themes' }
+        { src: 'assets/ipad-today.jpg', caption: 'Today view', alt: 'Recall on iPad — Today view' },
+        { src: 'assets/ipad-deck.jpg', caption: 'Decks and subdecks', alt: 'Recall on iPad — Deck browser' },
+        { src: 'assets/ipad-study.jpg', caption: 'Focused study view', alt: 'Recall on iPad — Study session' },
+        { src: 'assets/ipad-insights.jpg', caption: 'Study history and progress', alt: 'Recall on iPad — Insights' },
+        { src: 'assets/ipad-themes.jpg', caption: 'Themes and study settings', alt: 'Recall on iPad — Dark themes' }
       ],
       iphone: [
-        { src: 'assets/iphone-today.jpg', caption: 'Today dashboard', alt: 'Recall on iPhone — Today view' },
-        { src: 'assets/iphone-deck.jpg', caption: 'Deck browser & filters', alt: 'Recall on iPhone — System Design deck' },
-        { src: 'assets/iphone-study.jpg', caption: 'Swipe-to-rate review', alt: 'Recall on iPhone — Study session' },
-        { src: 'assets/iphone-insights.jpg', caption: 'Activity heatmap & forecast', alt: 'Recall on iPhone — Insights' },
-        { src: 'assets/iphone-themes.jpg', caption: 'Light & Dark themes', alt: 'Recall on iPhone — Dark themes' }
+        { src: 'assets/iphone-today.jpg', caption: 'Today view', alt: 'Recall on iPhone — Today view' },
+        { src: 'assets/iphone-deck.jpg', caption: 'Browse and filter cards', alt: 'Recall on iPhone — Deck view' },
+        { src: 'assets/iphone-study.jpg', caption: 'Swipe-to-rate study session', alt: 'Recall on iPhone — Study session' },
+        { src: 'assets/iphone-insights.jpg', caption: 'Study history and forecast', alt: 'Recall on iPhone — Insights' },
+        { src: 'assets/iphone-themes.jpg', caption: 'Light and Dark themes', alt: 'Recall on iPhone — Dark themes' }
       ]
     };
 
