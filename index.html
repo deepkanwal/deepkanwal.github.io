@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
     <meta charset="utf-8">
     <meta name="description" content="A collection of personal projects by Deepkanwal Plaha.">
@@ -9,12 +9,6 @@
     <title>Deepkanwal Plaha</title>
 
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="http://fonts.googleapis.com/css?family=Roboto:300,400,600,700">
-    <link rel='stylesheet' href='http://fonts.googleapis.com/css?family=Roboto:400,300' type='text/css'>
-    <link rel="stylesheet" href="css/lightbox.css"">
-
-    <script src="js/jquery-1.11.0.min.js"></script>
-    <script src="js/lightbox.min.js"></script>
 
     <!-- Favicons (generated at faviconit.com) -->
     <link rel="shortcut icon" href="/favicon.ico">
@@ -38,120 +32,273 @@
     <meta name="msapplication-TileImage" content="/favicon-144.png">
     <meta name="msapplication-config" content="/browserconfig.xml">
     <!-- End of Favicons -->
-
-    <!--[if lt IE 8]>
-    <script src="http://html5shiv.googlecode.com/svn/trunk/html5.js"></script><![endif]-->
-
   </head>
 
   <body>
-    <header>
-        <h1> Deepkanwal Plaha </h1>
-    </header>
+    <main class="page">
+      <header>
+        <h1>Deepkanwal Plaha</h1>
+        <div class="about">
+          <a href="http://www.linkedin.com/in/deepkanwal">LinkedIn</a>
+          <span class="dot">&middot;</span>
+          <a href="https://github.com/deepkanwal">GitHub</a>
+          <span class="dot">&middot;</span>
+          <a href="mailto:deepkanwal@gmail.com">deepkanwal@gmail.com</a>
+        </div>
+      </header>
 
-    <div class="about">
-        <p> Social: 
-            <a href="http://www.linkedin.com/in/deepkanwal">LinkedIn</a> /
-            <a href="https://github.com/deepkanwal">GitHub</a>
-        </p>
-        <p> Contact: <a href="mailto:deepkanwal@gmail.com"> deepkanwal@gmail.com</a></p>
-            </div>
-        </div>
-    </div>
-    <div class="projects">
-        <h2> Projects </h2>
-        <div class="project">
-            <a href="http://www.versesofpunjab.com/">
-                <img class="icon" src="img/icon_versesofpunjab.png" alt="Mental Models Icon"/>
+      <section class="projects">
+        <h2>Projects</h2>
+        <div class="project-list">
+          <article class="project">
+            <a class="icon-link" href="apps/recall/">
+              <img class="icon icon-rounded" src="apps/recall/assets/icon.png" alt="Recall Icon">
             </a>
             <div class="description">
-                <p> <span class="bold"> Verses of Punjab </span><span class="seperator"> / </span>2024 - In Progress </p>
-                <div class="blurb">
-                <p>Highlighting classic Punjabi songs with interactive lyrics and translations. </p>
-                </div>
-                <p class="links"> <a href="http://www.versesofpunjab.com/">versesofpunjab.com</a> </p>
+              <div class="project-header">
+                <a class="project-title" href="apps/recall/">Recall</a>
+                <span class="project-year">2026</span>
+              </div>
+              <div class="blurb">
+                <p>Spaced-repetition flashcard app for Mac, iPad, and iPhone using FSRS scheduling.</p>
+              </div>
+              <div class="links">
+                <a href="apps/recall/">Website</a>
+              </div>
             </div>
-        </div>
-        <div class="project">
-            <a href="http://www.mentalmodelsbox.com/">
-                <img class="icon" src="img/icon_mentalmodels.png" alt="Mental Models Icon"/>
+          </article>
+
+          <article class="project">
+            <a class="icon-link" href="apps/akhar/">
+              <img class="icon icon-rounded" src="apps/akhar/assets/icon.jpg" alt="Akhar Icon">
             </a>
             <div class="description">
-                <p> <span class="bold"> Mental Models Box </span><span class="seperator"> / </span>2019 </p>
-                <div class="blurb">
+              <div class="project-header">
+                <a class="project-title" href="apps/akhar/">Akhar</a>
+                <span class="project-year">2026</span>
+              </div>
+              <div class="blurb">
+                <p>Offline Punjabi alphabet reference and word decoder for iOS.</p>
+              </div>
+              <div class="links">
+                <a href="apps/akhar/">Website</a>
+                <span class="dot">&middot;</span>
+                <a href="https://apps.apple.com/ca/app/akhar-punjabi-reference/id6851447117">App Store</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project">
+            <a class="icon-link" href="apps/peeli/">
+              <img class="icon icon-rounded" src="apps/peeli/assets/icon.jpg" alt="Peeli Icon">
+            </a>
+            <div class="description">
+              <div class="project-header">
+                <a class="project-title" href="apps/peeli/">Peeli</a>
+                <span class="project-year">2026</span>
+              </div>
+              <div class="blurb">
+                <p>Custom sticker maker for iOS with export to WhatsApp and iMessage.</p>
+              </div>
+              <div class="links">
+                <a href="apps/peeli/">Website</a>
+                <span class="dot">&middot;</span>
+                <a href="https://apps.apple.com/ca/app/peeli-custom-sticker-maker/id6850754223">App Store</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project">
+            <a class="icon-link" href="http://www.versesofpunjab.com/">
+              <img class="icon" src="img/icon_versesofpunjab.png" alt="Verses of Punjab Icon">
+            </a>
+            <div class="description">
+              <div class="project-header">
+                <a class="project-title" href="http://www.versesofpunjab.com/">Verses of Punjab</a>
+                <span class="project-year">2023</span>
+              </div>
+              <div class="blurb">
+                <p>Highlighting classic Punjabi songs with interactive lyrics and translations.</p>
+              </div>
+              <div class="links">
+                <a href="http://www.versesofpunjab.com/">versesofpunjab.com</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project">
+            <a class="icon-link" href="http://www.mentalmodelsbox.com/">
+              <img class="icon" src="img/icon_mentalmodels.png" alt="Mental Models Box Icon">
+            </a>
+            <div class="description">
+              <div class="project-header">
+                <a class="project-title" href="http://www.mentalmodelsbox.com/">Mental Models Box</a>
+                <span class="project-year">2019</span>
+              </div>
+              <div class="blurb">
                 <p>A collection of mental models with broad applicability in everyday life.</p>
-                </div>
-                <p class="links"> <a href="http://www.mentalmodelsbox.com/">mentalmodelsbox.com</a> - <a href="https://github.com/deepkanwal/mentalmodelsbox-app">GitHub</a> - <a href="https://news.ycombinator.com/item?id=20614449">Hacker News</a></p>
+              </div>
+              <div class="links">
+                <a href="http://www.mentalmodelsbox.com/">mentalmodelsbox.com</a>
+                <span class="dot">&middot;</span>
+                <a href="https://github.com/deepkanwal/mentalmodelsbox-app">GitHub</a>
+                <span class="dot">&middot;</span>
+                <a href="https://news.ycombinator.com/item?id=20614449">Hacker News</a>
+              </div>
             </div>
-        </div>
-        <div class="project">
-            <a href="http://www.toyengineapp.com/">
-                <img class="icon" src="img/icon_toyengine.png" alt="Fine Tuner Icon"/>
+          </article>
+
+          <article class="project">
+            <a class="icon-link" href="http://www.toyengineapp.com/">
+              <img class="icon" src="img/icon_toyengine.png" alt="Toy Engine Icon">
             </a>
             <div class="description">
-                <p> <span class="bold"> Toy Engine </span><span class="seperator"> / </span>2015 </p>
-                <div class="blurb">
-                <p> iPad app for creating side-scrolling games with visual scripting. </p>
-                <p> Built as a university design project with <a href="https://www.linkedin.com/in/rick-buczynski-5a9515a4/">Rick Buczynski</a>.</p>
-                </div>
-                <p class="links"> <a href="http://www.toyengineapp.com/">toyengineapp.com</a> - <a href="http://gizmodo.com/cant-code-this-ipad-app-will-easily-let-you-make-your-1709348698">Gizmodo Article</a>
+              <div class="project-header">
+                <a class="project-title" href="http://www.toyengineapp.com/">Toy Engine</a>
+                <span class="project-year">2015</span>
+              </div>
+              <div class="blurb">
+                <p>iPad app for creating side-scrolling games with visual scripting. Built as a university design project with <a href="https://www.linkedin.com/in/rick-buczynski-5a9515a4/">Rick Buczynski</a>.</p>
+              </div>
+              <div class="links">
+                <a href="http://www.toyengineapp.com/">toyengineapp.com</a>
+                <span class="dot">&middot;</span>
+                <a href="http://gizmodo.com/cant-code-this-ipad-app-will-easily-let-you-make-your-1709348698">Gizmodo Article</a>
+              </div>
             </div>
-        </div>
-        <div class="project">
-            <a href="https://itunes.apple.com/app/fine-tuner-minimalistic-tuner/id877102884?mt=8dee">
-                <img class="icon" src="img/icon_finetuner.png" alt="Fine Tuner Icon"/>
+          </article>
+
+          <article class="project">
+            <a class="icon-link" href="https://itunes.apple.com/app/fine-tuner-minimalistic-tuner/id877102884?mt=8dee">
+              <img class="icon" src="img/icon_finetuner.png" alt="Fine Tuner Icon">
             </a>
             <div class="description">
-                <p> <span class="bold"> Fine Tuner </span><span class="seperator"> / </span>2014 </p>
-                <div class="blurb">
-                <p> Chromatic instrument tuner for iOS. 1M+ downloads. </p>
-                </div>
-                <p class="links"> <a href="http://www.finetunerapp.com/">finetunerapp.com</a> - <a href="https://itunes.apple.com/app/fine-tuner-minimalistic-tuner/id877102884?mt=8dee">App Store</a> - <a href="https://vimeo.com/95971581">Video</a> </p>
+              <div class="project-header">
+                <a class="project-title" href="https://itunes.apple.com/app/fine-tuner-minimalistic-tuner/id877102884?mt=8dee">Fine Tuner</a>
+                <span class="project-year">2014</span>
+              </div>
+              <div class="blurb">
+                <p>Chromatic instrument tuner for iOS. 1M+ downloads.</p>
+              </div>
+              <div class="links">
+                <a href="http://www.finetunerapp.com/">finetunerapp.com</a>
+                <span class="dot">&middot;</span>
+                <a href="https://itunes.apple.com/app/fine-tuner-minimalistic-tuner/id877102884?mt=8dee">App Store</a>
+                <span class="dot">&middot;</span>
+                <a href="https://vimeo.com/95971581">Video</a>
+              </div>
             </div>
-        </div>
-        <div class="project">
-            <a href="https://itunes.apple.com/us/app/videogame-backlog-manager/id721103739">
-                <img class="icon" src="img/icon_vbm.png" alt="VBM Icon"/>
+          </article>
+
+          <article class="project">
+            <a class="icon-link" href="https://itunes.apple.com/us/app/videogame-backlog-manager/id721103739">
+              <img class="icon" src="img/icon_vbm.png" alt="Videogame Backlog Manager Icon">
             </a>
             <div class="description">
-                <p> <span class="bold">Videogame Backlog Manager </span><span class="seperator"> / </span>2013 </p>
-                <div class="blurb">
-                <p> Videogame backlog and collection management app for iOS. </p>
-                </div>
-                <p class="links"> <a href="https://itunes.apple.com/us/app/videogame-backlog-manager/id721103739">App Store</a> - <a href="https://github.com/deepkanwal/vbm">GitHub</a></p>
+              <div class="project-header">
+                <a class="project-title" href="https://itunes.apple.com/us/app/videogame-backlog-manager/id721103739">Videogame Backlog Manager</a>
+                <span class="project-year">2013</span>
+              </div>
+              <div class="blurb">
+                <p>Videogame backlog and collection management app for iOS.</p>
+              </div>
+              <div class="links">
+                <a href="https://itunes.apple.com/us/app/videogame-backlog-manager/id721103739">App Store</a>
+                <span class="dot">&middot;</span>
+                <a href="https://github.com/deepkanwal/vbm">GitHub</a>
+              </div>
             </div>
-        </div>
-        <div class="project">
-            <a href="https://github.com/deepkanwal/flip-d">
-                <img class="icon" src="img/icon_flipd.png" alt="Flip'd Icon"/>
+          </article>
+
+          <article class="project">
+            <a class="icon-link" href="https://github.com/deepkanwal/flip-d">
+              <img class="icon" src="img/icon_flipd.png" alt="Flip'd Icon">
             </a>
             <div class="description">
-                <p> <span class="bold"> Flip'd </span><span class="seperator"> / </span>2012 </p>
-                <div class="blurb">
-                <p> 2D puzzle platformer for Windows built using C++. </p>
-                </div>
-                <p class="links"> <a href="https://github.com/deepkanwal/flip-d">GitHub</a> - <a href="http://www.deepkanwal.com/files/flipd.zip">Download</a> - <a href="http://www.youtube.com/watch?v=83xBFyLlolw">Video</a> </p>
+              <div class="project-header">
+                <a class="project-title" href="https://github.com/deepkanwal/flip-d">Flip'd</a>
+                <span class="project-year">2012</span>
+              </div>
+              <div class="blurb">
+                <p>2D puzzle platformer for Windows built using C++.</p>
+              </div>
+              <div class="links">
+                <a href="https://github.com/deepkanwal/flip-d">GitHub</a>
+                <span class="dot">&middot;</span>
+                <a href="http://www.deepkanwal.com/files/flipd.zip">Download</a>
+                <span class="dot">&middot;</span>
+                <a href="http://www.youtube.com/watch?v=83xBFyLlolw">Video</a>
+              </div>
             </div>
+          </article>
         </div>
+      </section>
+
+      <section class="drawings">
+        <h2>Drawings</h2>
+        <div class="drawing-grid">
+          <a class="drawing" href="img/draw_gurminder.png" data-lightbox="screens" data-title="Gurminder (Grandmother)">
+            <img src="img/sq_gurminder.png" alt="Gurminder">
+          </a>
+          <a class="drawing" href="img/draw_rattan.png" data-lightbox="screens" data-title="Rattan (Grandfather)">
+            <img src="img/sq_rattan.png" alt="Rattan">
+          </a>
+        </div>
+      </section>
+
+      <footer>
+        <p>&copy; 2026 Deepkanwal Plaha</p>
+      </footer>
+    </main>
+
+    <div class="lightbox" id="lightbox" aria-hidden="true">
+      <figure class="lightbox-content">
+        <img id="lightbox-img" src="" alt="">
+        <figcaption id="lightbox-caption"></figcaption>
+      </figure>
     </div>
 
-    <div class="drawings">
-        <h2> Drawings </h2>
-        <div class="drawing">
-            <a href="img/draw_gurminder.png" data-lightbox="screens" data-title="Gurminder (Grandmother)">
-                <img src="img/sq_gurminder.png" alt="Gurminder">
-            </a>
-        </div>
-        <div class="drawing">
-            <a href="img/draw_rattan.png" data-lightbox="screens" data-title="Rattan (Grandfather)">
-                <img src="img/sq_rattan.png" alt="Rattan">
-            </a>
-        </div>
-    </div>
+    <script>
+      (function () {
+        var links = Array.prototype.slice.call(document.querySelectorAll('.drawing'));
+        var overlay = document.getElementById('lightbox');
+        var img = document.getElementById('lightbox-img');
+        var caption = document.getElementById('lightbox-caption');
+        var current = -1;
 
-    <footer>
-        <p> 2024 © Deepkanwal Plaha </p>
-    </footer>
+        function show(index) {
+          current = (index + links.length) % links.length;
+          var link = links[current];
+          img.src = link.getAttribute('href');
+          img.alt = link.getAttribute('data-title') || '';
+          caption.textContent = link.getAttribute('data-title') || '';
+          overlay.classList.add('open');
+          overlay.setAttribute('aria-hidden', 'false');
+        }
+
+        function close() {
+          overlay.classList.remove('open');
+          overlay.setAttribute('aria-hidden', 'true');
+          current = -1;
+        }
+
+        links.forEach(function (link, i) {
+          link.addEventListener('click', function (e) {
+            e.preventDefault();
+            show(i);
+          });
+        });
+
+        overlay.addEventListener('click', close);
+
+        document.addEventListener('keydown', function (e) {
+          if (current === -1) return;
+          if (e.key === 'Escape') close();
+          else if (e.key === 'ArrowRight') show(current + 1);
+          else if (e.key === 'ArrowLeft') show(current - 1);
+        });
+      })();
+    </script>
 
     <!-- Google Analytics -->
     <script>
