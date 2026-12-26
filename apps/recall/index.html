@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Recall — Spaced Repetition for Mac, iPad &amp; iPhone</title>
-  <meta name="description" content="A spaced-repetition flashcard app for Mac, iPad, and iPhone with smart review scheduling, easy deck import, and private iCloud sync." />
+  <meta name="description" content="A spaced-repetition flashcard app for Mac, iPad, and iPhone with FSRS scheduling, Anki import, Cloze and LaTeX support, and private iCloud sync." />
   <link rel="icon" type="image/png" href="assets/icon.png" />
   <style>
     :root {
@@ -525,11 +525,11 @@
       <img class="app-icon" src="assets/icon.png" alt="Recall App Icon" />
       <h1>Recall</h1>
       <p class="subtitle">
-        A flashcard app for Mac, iPad, and iPhone that schedules reviews right before you forget, with easy importing and private iCloud sync.
+        A spaced-repetition flashcard app for Mac, iPad, and iPhone with FSRS scheduling, Anki import, study analytics, and private iCloud sync.
       </p>
       <div class="pills">
         <span class="pill">Mac, iPad &amp; iPhone</span>
-        <span class="pill">Spaced Repetition</span>
+        <span class="pill">FSRS Scheduling</span>
         <span class="pill">Private iCloud Sync</span>
       </div>
     </div>
@@ -562,12 +562,12 @@
 
       <div class="feature-grid">
         <div class="feature-card">
-          <h3>Smart Review Scheduling</h3>
-          <p>Shows each card right before you're likely to forget it, with adjustable review pacing, upcoming forecasts, study history, and flags for cards you keep missing.</p>
+          <h3>FSRS Scheduling &amp; Analytics</h3>
+          <p>Uses FSRS to schedule each card right before you forget it, with adjustable target retention, review forecasts, activity heatmaps, and leech tracking.</p>
         </div>
         <div class="feature-card">
-          <h3>Easy Import &amp; Export</h3>
-          <p>Bring in existing decks from Anki, CSV, Markdown, or JSON on Mac, with support for fill-in-the-blank cards and math equations. Export your decks anytime.</p>
+          <h3>Import, Export &amp; Rich Cards</h3>
+          <p>Import existing decks from Anki (.apkg), CSV, Markdown, or JSON on Mac. Supports Markdown, Cloze deletions, and LaTeX math, with full deck export anytime.</p>
         </div>
         <div class="feature-card">
           <h3>Mac, iPad &amp; iPhone</h3>
@@ -621,22 +621,22 @@
       mac: [
         { src: 'assets/mac-today.png', caption: 'Today view and deck overview', alt: 'Recall on Mac — Today view' },
         { src: 'assets/mac-deck.png', caption: 'Browse and search cards', alt: 'Recall on Mac — Deck browser' },
-        { src: 'assets/mac-study.png', caption: 'Keyboard-friendly study session', alt: 'Recall on Mac — Study session' },
-        { src: 'assets/mac-insights.png', caption: 'Study history and review forecast', alt: 'Recall on Mac — Insights' },
+        { src: 'assets/mac-study.png', caption: 'Keyboard-first study and FSRS ratings', alt: 'Recall on Mac — Study session' },
+        { src: 'assets/mac-insights.png', caption: 'Analytics, heatmap, and review forecast', alt: 'Recall on Mac — Insights' },
         { src: 'assets/mac-themes.png', caption: 'Light and Dark themes', alt: 'Recall on Mac — Dark themes' }
       ],
       ipad: [
         { src: 'assets/ipad-today.jpg', caption: 'Today view', alt: 'Recall on iPad — Today view' },
-        { src: 'assets/ipad-deck.jpg', caption: 'Decks and subdecks', alt: 'Recall on iPad — Deck browser' },
+        { src: 'assets/ipad-deck.jpg', caption: 'Decks and nested subdecks', alt: 'Recall on iPad — Deck browser' },
         { src: 'assets/ipad-study.jpg', caption: 'Focused study view', alt: 'Recall on iPad — Study session' },
-        { src: 'assets/ipad-insights.jpg', caption: 'Study history and progress', alt: 'Recall on iPad — Insights' },
-        { src: 'assets/ipad-themes.jpg', caption: 'Themes and study settings', alt: 'Recall on iPad — Dark themes' }
+        { src: 'assets/ipad-insights.jpg', caption: 'Analytics and leech tracking', alt: 'Recall on iPad — Insights' },
+        { src: 'assets/ipad-themes.jpg', caption: 'Themes and FSRS settings', alt: 'Recall on iPad — Dark themes' }
       ],
       iphone: [
         { src: 'assets/iphone-today.jpg', caption: 'Today view', alt: 'Recall on iPhone — Today view' },
         { src: 'assets/iphone-deck.jpg', caption: 'Browse and filter cards', alt: 'Recall on iPhone — Deck view' },
         { src: 'assets/iphone-study.jpg', caption: 'Swipe-to-rate study session', alt: 'Recall on iPhone — Study session' },
-        { src: 'assets/iphone-insights.jpg', caption: 'Study history and forecast', alt: 'Recall on iPhone — Insights' },
+        { src: 'assets/iphone-insights.jpg', caption: 'Activity heatmap and forecast', alt: 'Recall on iPhone — Insights' },
         { src: 'assets/iphone-themes.jpg', caption: 'Light and Dark themes', alt: 'Recall on iPhone — Dark themes' }
       ]
     };
