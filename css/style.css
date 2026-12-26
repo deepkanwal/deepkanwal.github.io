@@ -212,6 +212,10 @@ footer {
   color: var(--text-muted);
 }
 
+footer a {
+  color: inherit;
+}
+
 /* Lightbox */
 .lightbox {
   position: fixed;
