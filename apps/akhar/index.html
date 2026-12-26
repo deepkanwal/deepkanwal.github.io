@@ -93,6 +93,7 @@
 
     .nav-links {
       display: flex;
+      align-items: center;
       gap: 24px;
       font-size: 14px;
     }
@@ -104,6 +105,21 @@
 
     .nav-links a:hover {
       color: var(--text);
+      text-decoration: none;
+    }
+
+    .nav-cta {
+      color: #ffffff !important;
+      background: var(--text);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 500;
+      font-size: 13px;
+      transition: opacity 0.15s ease;
+    }
+
+    .nav-cta:hover {
+      opacity: 0.85;
       text-decoration: none;
     }
 
@@ -157,7 +173,7 @@
       gap: 10px;
       background: #1d1d1f;
       color: #ffffff;
-      padding: 12px 22px;
+      padding: 12px 24px;
       border-radius: 999px;
       font-size: 15px;
       font-weight: 600;
@@ -168,7 +184,7 @@
 
     .appstore-btn:hover {
       text-decoration: none;
-      opacity: 0.9;
+      opacity: 0.88;
       transform: translateY(-1px);
     }
 
@@ -177,6 +193,7 @@
       height: 17px;
       fill: currentColor;
       flex-shrink: 0;
+      margin-top: -1px;
     }
 
     .pill {
@@ -364,7 +381,7 @@
       <nav class="nav-links">
         <a href="#features">Features</a>
         <a href="#privacy">Privacy</a>
-        <a href="https://apps.apple.com/ca/app/akhar-punjabi-reference/id6851447117" target="_blank" rel="noopener noreferrer">App Store</a>
+        <a class="nav-cta" href="https://apps.apple.com/ca/app/akhar-punjabi-reference/id6851447117" target="_blank" rel="noopener noreferrer">Download</a>
       </nav>
     </div>
   </header>
