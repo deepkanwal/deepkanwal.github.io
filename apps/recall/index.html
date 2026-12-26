@@ -46,7 +46,7 @@
     }
 
     .container {
-      max-width: 1060px;
+      max-width: 1020px;
       margin: 0 auto;
       padding: 0 24px;
     }
@@ -156,15 +156,15 @@
       border-radius: 999px;
     }
 
-    /* Platform Tabs & Screenshots */
+    /* Platform Tabs & Carousel */
     .screenshots {
-      padding: 16px 0 68px;
+      padding: 12px 0 64px;
     }
 
     .platform-tabs-wrap {
       display: flex;
       justify-content: center;
-      margin-bottom: 32px;
+      margin-bottom: 28px;
     }
 
     .platform-tabs {
@@ -200,109 +200,136 @@
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
     }
 
-    .platform-panel {
-      display: none;
-    }
-
-    .platform-panel.active {
-      display: block;
-    }
-
-    .shot-card {
-      text-align: center;
-      cursor: zoom-in;
-    }
-
-    .shot-caption {
-      margin-top: 10px;
-      font-size: 13.5px;
-      font-weight: 500;
-      color: var(--muted);
-    }
-
-    /* Mac grid (hero + 2x2) */
-    .grid-mac {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 28px 24px;
-      align-items: start;
-    }
-
-    .grid-mac .shot-card.featured {
-      grid-column: 1 / -1;
-      max-width: 820px;
+    .carousel {
+      max-width: 860px;
       margin: 0 auto;
     }
 
-    .grid-mac .shot-frame {
-      border-radius: 14px;
-      overflow: hidden;
-      background: transparent;
-    }
-
-    .grid-mac .shot-frame img {
-      width: 100%;
-      height: auto;
-      display: block;
-      transition: transform 0.2s ease;
-    }
-
-    .grid-mac .shot-card:hover img {
-      transform: scale(1.012);
-    }
-
-    /* iPad grid */
-    .grid-ipad {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 26px 22px;
-      align-items: start;
-    }
-
-    .grid-ipad .shot-frame {
-      border-radius: 18px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow);
+    .carousel-stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       background: var(--surface);
-    }
-
-    .grid-ipad .shot-frame img {
-      width: 100%;
-      height: auto;
-      display: block;
-      transition: transform 0.2s ease;
-    }
-
-    .grid-ipad .shot-card:hover img {
-      transform: scale(1.015);
-    }
-
-    /* iPhone grid */
-    .grid-iphone {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 18px;
-      align-items: start;
-    }
-
-    .grid-iphone .shot-frame {
+      border: 1px solid var(--border);
       border-radius: 24px;
+      height: clamp(320px, 56vh, 540px);
+      padding: 20px 56px;
       overflow: hidden;
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow);
-      background: var(--surface);
     }
 
-    .grid-iphone .shot-frame img {
-      width: 100%;
+    .carousel-stage img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
       height: auto;
+      object-fit: contain;
       display: block;
-      transition: transform 0.2s ease;
+      cursor: zoom-in;
+      border-radius: 12px;
+      transition: opacity 0.18s ease;
     }
 
-    .grid-iphone .shot-card:hover img {
-      transform: scale(1.015);
+    .carousel-stage[data-platform="mac"] img {
+      border-radius: 0;
+    }
+
+    .carousel-stage[data-platform="ipad"] img {
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .carousel-stage[data-platform="iphone"] img {
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .carousel-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: color-mix(in srgb, var(--bg) 90%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--text);
+      font-size: 18px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+      transition: transform 0.12s ease, background 0.12s ease;
+    }
+
+    .carousel-nav:hover {
+      background: var(--bg);
+      transform: translateY(-50%) scale(1.05);
+    }
+
+    .carousel-nav.prev {
+      left: 14px;
+    }
+
+    .carousel-nav.next {
+      right: 14px;
+    }
+
+    .carousel-caption {
+      text-align: center;
+      margin-top: 14px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+      min-height: 22px;
+    }
+
+    /* Uniform bottom thumbnail strip */
+    .thumb-strip {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    .thumb-btn {
+      width: 112px;
+      height: 72px;
+      padding: 0;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      background: var(--surface);
+      cursor: pointer;
+      opacity: 0.62;
+      transition: opacity 0.15s ease, border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    .thumb-btn:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    .thumb-btn.active {
+      opacity: 1;
+      border-color: var(--accent);
+      box-shadow: 0 6px 16px rgba(0, 113, 227, 0.18);
+    }
+
+    .thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
     }
 
     /* Sections */
@@ -428,32 +455,42 @@
       gap: 12px;
     }
 
-    @media (max-width: 900px) {
-      .grid-ipad {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .grid-iphone {
-        grid-template-columns: repeat(3, 1fr);
-        max-width: 660px;
-        margin: 0 auto;
-      }
-    }
-
     @media (max-width: 680px) {
       .hero {
         padding: 48px 0 28px;
       }
 
-      .grid-mac,
-      .grid-ipad,
-      .feature-grid {
-        grid-template-columns: 1fr;
+      .carousel-stage {
+        height: 360px;
+        padding: 16px 44px;
       }
 
-      .grid-iphone {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 16px;
+      .carousel-nav {
+        width: 32px;
+        height: 32px;
+        font-size: 16px;
+      }
+
+      .carousel-nav.prev {
+        left: 8px;
+      }
+
+      .carousel-nav.next {
+        right: 8px;
+      }
+
+      .thumb-strip {
+        gap: 8px;
+      }
+
+      .thumb-btn {
+        width: 64px;
+        height: 44px;
+        border-radius: 8px;
+      }
+
+      .feature-grid {
+        grid-template-columns: 1fr;
       }
 
       .privacy-box {
@@ -494,118 +531,20 @@
     <div id="screenshots" class="screenshots">
       <div class="platform-tabs-wrap">
         <div class="platform-tabs" role="tablist" aria-label="Device screenshots">
-          <button class="platform-tab" role="tab" aria-selected="true" data-target="panel-mac">Mac</button>
-          <button class="platform-tab" role="tab" aria-selected="false" data-target="panel-ipad">iPad</button>
-          <button class="platform-tab" role="tab" aria-selected="false" data-target="panel-iphone">iPhone</button>
+          <button class="platform-tab" role="tab" aria-selected="true" data-platform="mac">Mac</button>
+          <button class="platform-tab" role="tab" aria-selected="false" data-platform="ipad">iPad</button>
+          <button class="platform-tab" role="tab" aria-selected="false" data-platform="iphone">iPhone</button>
         </div>
       </div>
 
-      <!-- Mac (First) -->
-      <div id="panel-mac" class="platform-panel active" role="tabpanel">
-        <div class="grid-mac">
-          <figure class="shot-card featured">
-            <div class="shot-frame">
-              <img src="assets/mac-today.png" alt="Recall on Mac — Today dashboard" />
-            </div>
-            <figcaption class="shot-caption">Today dashboard &amp; deck overview</figcaption>
-          </figure>
-          <figure class="shot-card">
-            <div class="shot-frame">
-              <img src="assets/mac-deck.png" alt="Recall on Mac — System Design deck browser" />
-            </div>
-            <figcaption class="shot-caption">Deck browser with search &amp; filters</figcaption>
-          </figure>
-          <figure class="shot-card">
-            <div class="shot-frame">
-              <img src="assets/mac-study.png" alt="Recall on Mac — Keyboard-first study session" />
-            </div>
-            <figcaption class="shot-caption">Keyboard-first study &amp; FSRS ratings</figcaption>
-          </figure>
-          <figure class="shot-card">
-            <div class="shot-frame">
-              <img src="assets/mac-insights.png" alt="Recall on Mac — Insights, heatmap, and forecast" />
-            </div>
-            <figcaption class="shot-caption">Heatmap, forecast &amp; retention insights</figcaption>
-          </figure>
-          <figure class="shot-card">
-            <div class="shot-frame">
-              <img src="assets/mac-themes.png" alt="Recall on Mac — Dark mode themes and settings" />
-            </div>
-            <figcaption class="shot-caption">Light &amp; Dark multi-surface themes</figcaption>
-          </figure>
+      <div class="carousel">
+        <div class="carousel-stage" id="carousel-stage" data-platform="mac">
+          <button class="carousel-nav prev" id="btn-prev" aria-label="Previous screenshot">&#8249;</button>
+          <img id="carousel-img" src="assets/mac-today.png" alt="Recall on Mac — Today dashboard" />
+          <button class="carousel-nav next" id="btn-next" aria-label="Next screenshot">&#8250;</button>
         </div>
-      </div>
-
-      <!-- iPad -->
-      <div id="panel-ipad" class="platform-panel" role="tabpanel">
-        <div class="grid-ipad">
-          <figure class="shot-card">
-            <div class="shot-frame">
-              <img src="assets/ipad-today.jpg" alt="Recall on iPad — Today dashboard" loading="lazy" />
-            </div>
-            <figcaption class="shot-caption">Today dashboard</figcaption>
-          </figure>
-          <figure class="shot-card">
-            <div class="shot-frame">
-              <img src="assets/ipad-deck.jpg" alt="Recall on iPad — System Design deck browser" loading="lazy" />
-            </div>
-            <figcaption class="shot-caption">Deck browser &amp; nested subdecks</figcaption>
-          </figure>
-          <figure class="shot-card">
-            <div class="shot-frame">
-              <img src="assets/ipad-study.jpg" alt="Recall on iPad — Study session" loading="lazy" />
-            </div>
-            <figcaption class="shot-caption">Distraction-free review</figcaption>
-          </figure>
-          <figure class="shot-card">
-            <div class="shot-frame">
-              <img src="assets/ipad-insights.jpg" alt="Recall on iPad — Insights dashboard" loading="lazy" />
-            </div>
-            <figcaption class="shot-caption">Insights &amp; leech detection</figcaption>
-          </figure>
-          <figure class="shot-card">
-            <div class="shot-frame">
-              <img src="assets/ipad-themes.jpg" alt="Recall on iPad — Dark mode themes" loading="lazy" />
-            </div>
-            <figcaption class="shot-caption">Themes &amp; FSRS settings</figcaption>
-          </figure>
-        </div>
-      </div>
-
-      <!-- iPhone -->
-      <div id="panel-iphone" class="platform-panel" role="tabpanel">
-        <div class="grid-iphone">
-          <figure class="shot-card">
-            <div class="shot-frame">
-              <img src="assets/iphone-today.jpg" alt="Recall on iPhone — Today view" loading="lazy" />
-            </div>
-            <figcaption class="shot-caption">Today</figcaption>
-          </figure>
-          <figure class="shot-card">
-            <div class="shot-frame">
-              <img src="assets/iphone-deck.jpg" alt="Recall on iPhone — System Design deck" loading="lazy" />
-            </div>
-            <figcaption class="shot-caption">Deck browser</figcaption>
-          </figure>
-          <figure class="shot-card">
-            <div class="shot-frame">
-              <img src="assets/iphone-study.jpg" alt="Recall on iPhone — Swipe-to-rate review" loading="lazy" />
-            </div>
-            <figcaption class="shot-caption">Swipe-to-rate review</figcaption>
-          </figure>
-          <figure class="shot-card">
-            <div class="shot-frame">
-              <img src="assets/iphone-insights.jpg" alt="Recall on iPhone — Insights and heatmap" loading="lazy" />
-            </div>
-            <figcaption class="shot-caption">Insights</figcaption>
-          </figure>
-          <figure class="shot-card">
-            <div class="shot-frame">
-              <img src="assets/iphone-themes.jpg" alt="Recall on iPhone — Dark themes" loading="lazy" />
-            </div>
-            <figcaption class="shot-caption">Themes</figcaption>
-          </figure>
-        </div>
+        <p class="carousel-caption" id="carousel-caption">Today dashboard &amp; deck overview</p>
+        <div class="thumb-strip" id="thumb-strip" role="list" aria-label="Screenshot thumbnails"></div>
       </div>
     </div>
 
@@ -672,27 +611,101 @@
   </footer>
 
   <script>
+    const galleries = {
+      mac: [
+        { src: 'assets/mac-today.png', caption: 'Today dashboard & deck overview', alt: 'Recall on Mac — Today dashboard' },
+        { src: 'assets/mac-deck.png', caption: 'Deck browser with search & filters', alt: 'Recall on Mac — System Design deck browser' },
+        { src: 'assets/mac-study.png', caption: 'Keyboard-first study & FSRS ratings', alt: 'Recall on Mac — Study session' },
+        { src: 'assets/mac-insights.png', caption: 'Heatmap, forecast & retention insights', alt: 'Recall on Mac — Insights' },
+        { src: 'assets/mac-themes.png', caption: 'Light & Dark multi-surface themes', alt: 'Recall on Mac — Dark mode themes' }
+      ],
+      ipad: [
+        { src: 'assets/ipad-today.jpg', caption: 'Today dashboard', alt: 'Recall on iPad — Today dashboard' },
+        { src: 'assets/ipad-deck.jpg', caption: 'Deck browser & nested subdecks', alt: 'Recall on iPad — System Design deck browser' },
+        { src: 'assets/ipad-study.jpg', caption: 'Distraction-free review', alt: 'Recall on iPad — Study session' },
+        { src: 'assets/ipad-insights.jpg', caption: 'Insights & leech detection', alt: 'Recall on iPad — Insights' },
+        { src: 'assets/ipad-themes.jpg', caption: 'Themes & FSRS settings', alt: 'Recall on iPad — Dark mode themes' }
+      ],
+      iphone: [
+        { src: 'assets/iphone-today.jpg', caption: 'Today dashboard', alt: 'Recall on iPhone — Today view' },
+        { src: 'assets/iphone-deck.jpg', caption: 'Deck browser & filters', alt: 'Recall on iPhone — System Design deck' },
+        { src: 'assets/iphone-study.jpg', caption: 'Swipe-to-rate review', alt: 'Recall on iPhone — Study session' },
+        { src: 'assets/iphone-insights.jpg', caption: 'Activity heatmap & forecast', alt: 'Recall on iPhone — Insights' },
+        { src: 'assets/iphone-themes.jpg', caption: 'Light & Dark themes', alt: 'Recall on iPhone — Dark themes' }
+      ]
+    };
+
+    let currentPlatform = 'mac';
+    let currentIndex = 0;
+
     const tabs = document.querySelectorAll('.platform-tab');
-    const panels = document.querySelectorAll('.platform-panel');
-
-    tabs.forEach((tab) => {
-      tab.addEventListener('click', () => {
-        const targetId = tab.dataset.target;
-        tabs.forEach((t) => t.setAttribute('aria-selected', t === tab ? 'true' : 'false'));
-        panels.forEach((p) => p.classList.toggle('active', p.id === targetId));
-      });
-    });
-
+    const stage = document.getElementById('carousel-stage');
+    const stageImg = document.getElementById('carousel-img');
+    const captionEl = document.getElementById('carousel-caption');
+    const thumbStrip = document.getElementById('thumb-strip');
+    const btnPrev = document.getElementById('btn-prev');
+    const btnNext = document.getElementById('btn-next');
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightbox-img');
 
-    document.querySelectorAll('.shot-card img').forEach((img) => {
-      img.addEventListener('click', () => {
-        lightboxImg.src = img.src;
-        lightboxImg.alt = img.alt;
-        lightbox.classList.add('open');
-        lightbox.setAttribute('aria-hidden', 'false');
+    function renderThumbnails() {
+      const items = galleries[currentPlatform];
+      thumbStrip.innerHTML = '';
+      items.forEach((item, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'thumb-btn' + (idx === currentIndex ? ' active' : '');
+        btn.setAttribute('aria-label', item.caption);
+        btn.innerHTML = `<img src="${item.src}" alt="${item.alt}" />`;
+        btn.addEventListener('click', () => {
+          currentIndex = idx;
+          renderSlide();
+        });
+        thumbStrip.appendChild(btn);
       });
+    }
+
+    function renderSlide() {
+      const items = galleries[currentPlatform];
+      const item = items[currentIndex];
+      stage.dataset.platform = currentPlatform;
+      stageImg.src = item.src;
+      stageImg.alt = item.alt;
+      captionEl.textContent = item.caption;
+
+      thumbStrip.querySelectorAll('.thumb-btn').forEach((btn, idx) => {
+        btn.classList.toggle('active', idx === currentIndex);
+      });
+    }
+
+    function selectPlatform(platform) {
+      currentPlatform = platform;
+      currentIndex = 0;
+      tabs.forEach((t) => t.setAttribute('aria-selected', t.dataset.platform === platform ? 'true' : 'false'));
+      renderThumbnails();
+      renderSlide();
+    }
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => selectPlatform(tab.dataset.platform));
+    });
+
+    btnPrev.addEventListener('click', () => {
+      const len = galleries[currentPlatform].length;
+      currentIndex = (currentIndex - 1 + len) % len;
+      renderSlide();
+    });
+
+    btnNext.addEventListener('click', () => {
+      const len = galleries[currentPlatform].length;
+      currentIndex = (currentIndex + 1) % len;
+      renderSlide();
+    });
+
+    stageImg.addEventListener('click', () => {
+      lightboxImg.src = stageImg.src;
+      lightboxImg.alt = stageImg.alt;
+      lightbox.classList.add('open');
+      lightbox.setAttribute('aria-hidden', 'false');
     });
 
     const closeLightbox = () => {
@@ -702,11 +715,17 @@
     };
 
     lightbox.addEventListener('click', closeLightbox);
+
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && lightbox.classList.contains('open')) {
-        closeLightbox();
+      if (lightbox.classList.contains('open')) {
+        if (e.key === 'Escape') closeLightbox();
+        return;
       }
+      if (e.key === 'ArrowLeft') btnPrev.click();
+      if (e.key === 'ArrowRight') btnNext.click();
     });
+
+    selectPlatform('mac');
   </script>
 </body>
 </html>
