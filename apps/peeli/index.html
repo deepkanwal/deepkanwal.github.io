@@ -213,8 +213,8 @@
 
     .screenshot-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 28px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 18px;
       align-items: start;
     }
 
@@ -223,7 +223,7 @@
     }
 
     .shot-frame {
-      border-radius: 30px;
+      border-radius: 24px;
       overflow: hidden;
       border: 1px solid var(--border);
       box-shadow: var(--shadow);
@@ -239,10 +239,11 @@
     }
 
     .shot-caption {
-      margin-top: 14px;
-      font-size: 14px;
+      margin-top: 12px;
+      font-size: 13px;
       font-weight: 500;
       color: var(--muted);
+      line-height: 1.35;
     }
 
     /* Sections */
@@ -341,16 +342,23 @@
       gap: 12px;
     }
 
-    @media (max-width: 780px) {
+    @media (max-width: 860px) {
       .hero {
         padding: 48px 0 32px;
       }
 
       .screenshot-grid {
-        grid-template-columns: 1fr;
-        max-width: 300px;
-        margin: 0 auto;
-        gap: 32px;
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        gap: 16px;
+        padding-bottom: 12px;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .shot-card {
+        flex: 0 0 210px;
+        scroll-snap-align: center;
       }
 
       .feature-grid {
@@ -406,19 +414,31 @@
           <div class="shot-frame">
             <img src="assets/screenshot-library.jpg" alt="Peeli sticker packs library" />
           </div>
-          <figcaption class="shot-caption">Organize your sticker packs</figcaption>
+          <figcaption class="shot-caption">Organize sticker packs</figcaption>
         </figure>
         <figure class="shot-card">
           <div class="shot-frame">
-            <img src="assets/screenshot-editor.jpg" alt="Peeli auto cutout and border editor" />
+            <img src="assets/screenshot-brush.jpg" alt="Peeli brush erase and restore editor" />
           </div>
-          <figcaption class="shot-caption">Auto cutout, brush, borders &amp; text</figcaption>
+          <figcaption class="shot-caption">Erase, restore &amp; lasso</figcaption>
+        </figure>
+        <figure class="shot-card">
+          <div class="shot-frame">
+            <img src="assets/screenshot-shape.jpg" alt="Peeli drag-to-draw shape cutout editor" />
+          </div>
+          <figcaption class="shot-caption">Drag-to-crop shapes</figcaption>
+        </figure>
+        <figure class="shot-card">
+          <div class="shot-frame">
+            <img src="assets/screenshot-text.jpg" alt="Peeli custom sticker captions" />
+          </div>
+          <figcaption class="shot-caption">Styled text captions</figcaption>
         </figure>
         <figure class="shot-card">
           <div class="shot-frame">
             <img src="assets/screenshot-pack.jpg" alt="Peeli pack export to WhatsApp and iMessage" />
           </div>
-          <figcaption class="shot-caption">Export to WhatsApp, iMessage &amp; more</figcaption>
+          <figcaption class="shot-caption">Export to WhatsApp &amp; iMessage</figcaption>
         </figure>
       </div>
     </div>
